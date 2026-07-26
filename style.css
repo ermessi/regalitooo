@@ -1,0 +1,165 @@
+/* Estilos Generales */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background: linear-gradient(135deg, #fce4ec, #f8bbd0);
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  overflow-x: hidden;
+  color: #880e4f;
+  text-align: center;
+}
+
+/* Pantalla 1: Corazón Inicial */
+#start-screen {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  cursor: pointer;
+  transition: transform 0.3s ease;
+}
+
+#start-screen:hover {
+  transform: scale(1.05);
+}
+
+.big-heart {
+  font-size: 100px;
+  animation: heartbeat 1.2s infinite;
+  user-select: none;
+}
+
+@keyframes heartbeat {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.15); }
+}
+
+.click-instruction {
+  font-size: 1.2rem;
+  margin-top: 15px;
+  font-weight: 600;
+}
+
+/* Pantalla 2: Contenido Principal */
+#main-content {
+  display: none;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+  max-width: 600px;
+  padding: 20px;
+  opacity: 0;
+  transition: opacity 1s ease-in;
+}
+
+#main-content.visible {
+  display: flex;
+  opacity: 1;
+}
+
+/* Estilo para la Foto */
+.photo-container {
+  margin-bottom: 20px;
+  animation: float 3s ease-in-out infinite;
+}
+
+.main-photo {
+  width: 220px;
+  height: 220px;
+  object-fit: cover;
+  border-radius: 50%; /* Foto en forma circular */
+  border: 5px solid white;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+}
+
+/* Tarjeta con Mensaje */
+.card {
+  background: rgba(255, 255, 255, 0.85);
+  backdrop-filter: blur(5px);
+  padding: 25px;
+  border-radius: 20px;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+  margin-bottom: 30px;
+  transform: translateY(30px);
+  animation: slideUp 1s forwards ease-out 0.5s;
+}
+
+@keyframes slideUp {
+  to { transform: translateY(0); }
+}
+
+.card h1 {
+  font-size: 1.8rem;
+  margin-bottom: 10px;
+}
+
+.card p {
+  font-size: 1.1rem;
+  line-height: 1.5;
+}
+
+/* Reloj Contador */
+.timer-container {
+  background: white;
+  padding: 20px;
+  border-radius: 15px;
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+  width: 100%;
+}
+
+.timer-container h2 {
+  font-size: 1.2rem;
+  margin-bottom: 15px;
+}
+
+.timer-grid {
+  display: flex;
+  justify-content: space-around;
+}
+
+.timer-unit {
+  display: flex;
+  flex-direction: column;
+}
+
+.timer-unit .number {
+  font-size: 1.8rem;
+  font-weight: bold;
+  color: #e91e63;
+}
+
+.timer-unit .label {
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  color: #ad1457;
+}
+
+/* Lluvia de Corazones */
+.falling-heart {
+  position: fixed;
+  top: -20px;
+  font-size: 20px;
+  user-select: none;
+  pointer-events: none;
+  z-index: 1000;
+  animation: fall linear forwards;
+}
+
+@keyframes fall {
+  to {
+    transform: translateY(105vh) rotate(360deg);
+  }
+}
